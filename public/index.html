@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="logo-circle">₿</span>
+                <span class="brand-text">Investment Portfolio</span>
+            </div>
+            <div class="header-actions">
+                <button id="downloadChart" class="btn btn-ghost" aria-label="Download chart as image">Download chart</button>
+                <label class="switch" title="Toggle dark mode">
+                    <input type="checkbox" id="themeToggle" aria-label="Dark mode">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Dashboard</h1>
+
+        <section id="summary-card" class="card">
+            <div class="card-header">
+                <h2>Total Portfolio Value</h2>
+            </div>
+            <div class="card-body">
+                <p id="total-amount" class="total-amount">Loading...</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-body options">
+                <div class="option-item">
+                    <label for="includeRealEstate">Include Real Estate ("Bất động sản")</label>
+                    <label class="switch">
+                        <input type="checkbox" id="includeRealEstate" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option-item">
+                    <label for="includeInsurance">Include Insurance</label>
+                    <label class="switch">
+                        <input type="checkbox" id="includeInsurance" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-body chart-container">
+                <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading">
+                    <span class="spinner"></span>
+                    <span>Loading data…</span>
+                </div>
+                <canvas id="portfolioChart" aria-label="Portfolio allocation chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
