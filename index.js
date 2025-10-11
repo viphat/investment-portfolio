@@ -44,7 +44,8 @@ app.use(express.static('public'));
 app.get('/data', (req, res) => {
     const includeRealEstate = req.query.includeRealEstate === 'true';
     const includeInsurance = req.query.includeInsurance === 'true';
-    const includeSavings = req.query.includeSavings === 'true';
+    const includeRainyDays = req.query.includeRainyDays === 'true';
+    const includeBigPurchases = req.query.includeBigPurchases === 'true';
 
     const filteredData = portfolioData.filter(item => {
         const isRealEstate = item.Category === 'Bất động sản';
@@ -59,14 +60,16 @@ app.get('/data', (req, res) => {
         return true;
     });
 
-    // Deduct savings amounts if includeSavings is false (since current savings already include these amounts)
-    if (!includeSavings) {
+    // Deduct savings amounts if toggles are false (since current savings already include these amounts)
+    if (!includeRainyDays) {
         filteredData.push({
             Category: 'Savings',
             Description: 'Deduct Savings for Rainy Days',
             Currency: 'VND',
             Amount: -savingsForRainyDays
         });
+    }
+    if (!includeBigPurchases) {
         filteredData.push({
             Category: 'Savings',
             Description: 'Deduct Savings for Big Purchases',
