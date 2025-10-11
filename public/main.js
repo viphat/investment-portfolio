@@ -1,5 +1,6 @@
 const realEstateToggle = document.getElementById('includeRealEstate');
 const insuranceToggle = document.getElementById('includeInsurance');
+const savingsToggle = document.getElementById('includeSavings');
 const totalAmountEl = document.getElementById('total-amount');
 const themeToggle = document.getElementById('themeToggle');
 const loader = document.getElementById('loader');
@@ -61,7 +62,8 @@ const readableTextColor = (hex) => (luminance(hexToRgb(hex)) > 0.5 ? '#111' : '#
 const fetchData = async () => {
     const includeRealEstate = realEstateToggle.checked;
     const includeInsurance = insuranceToggle.checked;
-    const response = await fetch(`/data?includeRealEstate=${includeRealEstate}&includeInsurance=${includeInsurance}`);
+    const includeSavings = savingsToggle.checked;
+    const response = await fetch(`/data?includeRealEstate=${includeRealEstate}&includeInsurance=${includeInsurance}&includeSavings=${includeSavings}`);
     if (!response.ok) {
         throw new Error('Failed to load data');
     }
@@ -178,15 +180,18 @@ const updateDashboard = async () => {
 const STORAGE_KEYS = {
     includeRealEstate: 'includeRealEstate',
     includeInsurance: 'includeInsurance',
+    includeSavings: 'includeSavings',
     theme: 'theme'
 };
 
 const restorePreferences = () => {
     const re = localStorage.getItem(STORAGE_KEYS.includeRealEstate);
     const ins = localStorage.getItem(STORAGE_KEYS.includeInsurance);
+    const savings = localStorage.getItem(STORAGE_KEYS.includeSavings);
     const theme = localStorage.getItem(STORAGE_KEYS.theme);
     if (re !== null) realEstateToggle.checked = re === 'true';
     if (ins !== null) insuranceToggle.checked = ins === 'true';
+    if (savings !== null) savingsToggle.checked = savings === 'true';
     if (theme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
         themeToggle.checked = true;
@@ -200,6 +205,10 @@ const attachEvents = () => {
     });
     insuranceToggle.addEventListener('change', () => {
         localStorage.setItem(STORAGE_KEYS.includeInsurance, String(insuranceToggle.checked));
+        updateDashboard();
+    });
+    savingsToggle.addEventListener('change', () => {
+        localStorage.setItem(STORAGE_KEYS.includeSavings, String(savingsToggle.checked));
         updateDashboard();
     });
     themeToggle.addEventListener('change', () => {

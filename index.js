@@ -8,6 +8,10 @@ const port = 3000;
 
 let portfolioData = [];
 
+// Fixed savings amounts
+const savingsForRainyDays = 100000000; // 100,000,000 VND
+const savingsForBigPurchases = 150000000; // 150,000,000 VND
+
 const loadData = () => {
     const results = [];
     console.log('Starting to load data from database.csv...');
@@ -40,6 +44,7 @@ app.use(express.static('public'));
 app.get('/data', (req, res) => {
     const includeRealEstate = req.query.includeRealEstate === 'true';
     const includeInsurance = req.query.includeInsurance === 'true';
+    const includeSavings = req.query.includeSavings === 'true';
 
     const filteredData = portfolioData.filter(item => {
         const isRealEstate = item.Category === 'Bất động sản';
@@ -53,7 +58,23 @@ app.get('/data', (req, res) => {
         }
         return true;
     });
-    
+
+    // Deduct savings amounts if includeSavings is false (since current savings already include these amounts)
+    if (!includeSavings) {
+        filteredData.push({
+            Category: 'Savings',
+            Description: 'Deduct Savings for Rainy Days',
+            Currency: 'VND',
+            Amount: -savingsForRainyDays
+        });
+        filteredData.push({
+            Category: 'Savings',
+            Description: 'Deduct Savings for Big Purchases',
+            Currency: 'VND',
+            Amount: -savingsForBigPurchases
+        });
+    }
+
     res.json(filteredData);
 });
 
