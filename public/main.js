@@ -236,6 +236,167 @@ const attachEvents = () => {
     }
 };
 
+// Investment form functionality
+let additionalInvestments = [];
+let originalData = null;
+
+const addFieldBtn = document.getElementById('add-field');
+const updateBtn = document.getElementById('update-portfolio');
+const resetBtn = document.getElementById('reset-form');
+const fieldGroups = document.getElementById('field-groups');
+
+const createFieldGroup = () => {
+    const fieldGroup = document.createElement('div');
+    fieldGroup.className = 'field-group';
+
+    fieldGroup.innerHTML = `
+        <div class="input-wrapper">
+            <select class="category-select" name="category">
+                <option value="">Choose a category...</option>
+                <option value="Fund of Stocks">Fund of Stocks</option>
+                <option value="Savings">Savings</option>
+                <option value="Crypto">Crypto</option>
+                <option value="Gold">Gold</option>
+                <option value="Fund of Bonds">Fund of Bonds</option>
+                <option value="Stocks">Stocks</option>
+                <option value="Bất động sản">Bất động sản</option>
+                <option value="Insurance">Insurance</option>
+                <option value="Lendings">Lendings</option>
+                <option value="Loans">Loans</option>
+                <option value="Cash">Cash</option>
+                <option value="Options">Options</option>
+            </select>
+        </div>
+        <div class="input-wrapper">
+            <input type="number" class="amount-input" name="amount" placeholder="e.g., 100000000" min="0" step="1000000">
+        </div>
+        <div class="action-wrapper">
+            <button type="button" class="btn btn-remove remove-field" title="Remove this investment">
+                <span class="btn-icon">×</span>
+            </button>
+        </div>
+    `;
+
+    // Add event listener to remove button
+    const removeBtn = fieldGroup.querySelector('.remove-field');
+    removeBtn.addEventListener('click', () => {
+        fieldGroup.remove();
+    });
+
+    return fieldGroup;
+};
+
+const getFormData = () => {
+    const investments = [];
+    const fieldGroups = document.querySelectorAll('.field-group');
+
+    fieldGroups.forEach(group => {
+        const categorySelect = group.querySelector('.category-select');
+        const amountInput = group.querySelector('.amount-input');
+
+        if (categorySelect && amountInput) {
+            const category = categorySelect.value;
+            const amount = parseInt(amountInput.value) || 0;
+
+            if (category && amount > 0) {
+                investments.push({
+                    category: category,
+                    amount: amount
+                });
+            }
+        }
+    });
+
+    return investments;
+};
+
+
+const applyAdditionalInvestments = (data, additionalInvestments) => {
+    if (!additionalInvestments || additionalInvestments.length === 0) {
+        return data;
+    }
+
+    const modifiedData = [...data];
+
+    additionalInvestments.forEach(investment => {
+        modifiedData.push({
+            Category: investment.category,
+            Amount: investment.amount,
+            Currency: 'VND',
+            Description: 'Additional Investment (Simulated)',
+            Date: new Date().toLocaleDateString()
+        });
+    });
+
+    return modifiedData;
+};
+
+const handleAddField = () => {
+    const newFieldGroup = createFieldGroup();
+    fieldGroups.appendChild(newFieldGroup);
+};
+
+const handleUpdatePortfolio = async () => {
+    try {
+        loader.style.display = 'flex';
+        additionalInvestments = getFormData();
+
+        if (additionalInvestments.length === 0) {
+            // If no additional investments, just refresh with original data
+            const data = await fetchData();
+            renderChart(data);
+            return;
+        }
+
+        // Get original data and apply additional investments
+        const data = await fetchData();
+        originalData = [...data]; // Store original data
+        const modifiedData = applyAdditionalInvestments(data, additionalInvestments);
+        renderChart(modifiedData);
+
+        // Portfolio updated successfully
+
+    } catch (e) {
+        console.error(e);
+        totalAmountEl.textContent = 'Failed to update portfolio';
+    } finally {
+        loader.style.display = 'none';
+    }
+};
+
+const handleResetForm = () => {
+    // Reset form to have only one empty field group
+    fieldGroups.innerHTML = '';
+    const initialFieldGroup = createFieldGroup();
+    fieldGroups.appendChild(initialFieldGroup);
+
+    // Reset additional investments and restore original chart if we have original data
+    additionalInvestments = [];
+    if (originalData) {
+        renderChart(originalData);
+    } else {
+        updateDashboard();
+    }
+};
+
+// Attach form event listeners
+addFieldBtn.addEventListener('click', handleAddField);
+updateBtn.addEventListener('click', handleUpdatePortfolio);
+resetBtn.addEventListener('click', handleResetForm);
+
+// Initialize the first field group with proper event listeners
+const initializeFirstFieldGroup = () => {
+    const firstFieldGroup = document.querySelector('.field-group');
+    if (firstFieldGroup) {
+        // Add event listener to remove button
+        const removeBtn = firstFieldGroup.querySelector('.remove-field');
+        removeBtn.addEventListener('click', () => {
+            firstFieldGroup.remove();
+        });
+    }
+};
+
+initializeFirstFieldGroup();
 restorePreferences();
 attachEvents();
 updateDashboard();

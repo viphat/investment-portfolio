@@ -10,7 +10,7 @@ let portfolioData = [];
 
 // Fixed savings amounts
 const savingsForRainyDays = 100000000; // 100,000,000 VND
-const savingsForBigPurchases = 150000000; // 150,000,000 VND
+const savingsForBigPurchases = 149645000; // 149,645,000 VND
 
 const loadData = () => {
     const results = [];

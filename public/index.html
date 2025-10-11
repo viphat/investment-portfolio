@@ -81,6 +81,84 @@
                 <canvas id="portfolioChart" aria-label="Portfolio allocation chart"></canvas>
             </div>
         </section>
+
+        <section class="card investment-simulator">
+            <div class="card-header">
+                <div class="header-content">
+                    <div class="header-icon">📊</div>
+                    <div>
+                        <h2>Investment Simulator</h2>
+                        <p class="header-subtitle">See how additional investments affect your portfolio</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="investment-form">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3>Add Investments</h3>
+                            <span class="section-desc">Select categories and amounts to simulate</span>
+                        </div>
+
+                        <div class="field-headers">
+                            <span class="field-label category-label">Category</span>
+                            <span class="field-label amount-label">Amount (VND)</span>
+                            <span class="field-label action-label">Action</span>
+                        </div>
+
+                        <div id="field-groups">
+                            <div class="field-group">
+                                <div class="input-wrapper">
+                                    <select class="category-select" name="category">
+                                        <option value="">Choose a category...</option>
+                                        <option value="Fund of Stocks">Fund of Stocks</option>
+                                        <option value="Savings">Savings</option>
+                                        <option value="Crypto">Crypto</option>
+                                        <option value="Gold">Gold</option>
+                                        <option value="Fund of Bonds">Fund of Bonds</option>
+                                        <option value="Stocks">Stocks</option>
+                                        <option value="Bất động sản">Bất động sản</option>
+                                        <option value="Insurance">Insurance</option>
+                                        <option value="Lendings">Lendings</option>
+                                        <option value="Loans">Loans</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Options">Options</option>
+                                    </select>
+                                </div>
+                                <div class="input-wrapper">
+                                    <input type="number" class="amount-input" name="amount" placeholder="e.g., 100000000" min="0" step="1000000">
+                                </div>
+                                <div class="action-wrapper">
+                                    <button type="button" class="btn btn-remove remove-field" title="Remove this investment">
+                                        <span class="btn-icon">×</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="add-field-container">
+                            <button type="button" class="btn btn-outline" id="add-field">
+                                Add Another Investment
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-primary" id="update-portfolio">
+                                Update Portfolio
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="reset-form">
+                                Reset
+                            </button>
+                        </div>
+                        <div class="form-note">
+                            <small>Changes are temporary and won't be saved to your portfolio</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script src="main.js"></script>
